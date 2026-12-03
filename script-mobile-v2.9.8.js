@@ -2366,7 +2366,11 @@ function drawCard(onDone) {
                     fbPut('/greedisland/meta/lastDrawUserId', USER.id, function() {
                         var owned;
                         if (cardsLette) {
-                            owned = Object.keys(cardsLette).length + (isNew && !isMalus ? 1 : 0);
+                            // Conta SOLO le carte valide (0-99), non tutte le
+                            // chiavi dell'oggetto: su Firebase possono esserci
+                            // chiavi spurie che falserebbero il totale. +1 se
+                            // la carta appena pescata è nuova.
+                            owned = countOwned({ cards: cardsLette }) + (isNew && !isMalus ? 1 : 0);
                         } else {
                             owned = null; // lettura incerta: conteggio non mostrato
                         }
